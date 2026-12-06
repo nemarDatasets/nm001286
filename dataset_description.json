@@ -1,0 +1,26 @@
+{
+  "Name": "GuttmannFlury2025 — Eye-BCI multimodal dataset: Steady-State Visual Evoked Potentials (re-hosted from Synapse, EEG converted to BDF)",
+  "BIDSVersion": "1.10.0",
+  "DatasetType": "raw",
+  "License": "CC0-1.0",
+  "Authors": [
+    "Guttmann-Flury, Eva",
+    "Sheng, Xinjun",
+    "Zhu, Xiangyang"
+  ],
+  "SourceDatasets": [
+    {
+      "DOI": "10.5281/zenodo.21905748",
+      "URL": "https://zenodo.org/doi/10.5281/zenodo.21905748"
+    }
+  ],
+  "ReferencesAndLinks": [
+    "https://doi.org/10.1038/s41597-025-04861-9",
+    "https://zenodo.org/doi/10.5281/zenodo.21905748"
+  ],
+  "EthicsApprovals": [
+    "This study was approved by the Institutional Review Board of Shanghai Jiao Tong University, Protocol No. (IRB HRP E2021216I), date of approval (March 4th, 2021) and enrolled 31 healthy volunteers (11 women, 20 men; mean age 29 ± 7), who provided written consent for anonymized data use."
+  ],
+  "Version": "1.0.1",
+  "HowToAcknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks."
+}
