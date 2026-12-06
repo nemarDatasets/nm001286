@@ -1,0 +1,84 @@
+{
+  "version": "2.0",
+  "pipeline_stage": "validated",
+  "authors": {
+    "Guttmann-Flury, Eva": {
+      "orcid": "0000-0002-8241-1713"
+    },
+    "Sheng, Xinjun": {},
+    "Zhu, Xiangyang": {}
+  },
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.21905748",
+      "identifier_type": "DOI",
+      "relation_type": "IsDerivedFrom"
+    },
+    {
+      "identifier": "10.1038/s41597-025-04861-9",
+      "identifier_type": "DOI",
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "https://github.com/nemarDatasets/nm001286",
+      "identifier_type": "URL",
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "https://nemar.org/dataset/nm001286",
+      "identifier_type": "URL",
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "10.7303/syn64005218",
+      "identifier_type": "DOI",
+      "relation_type": "IsDerivedFrom"
+    }
+  ],
+  "title": "GuttmannFlury2025 — Eye-BCI multimodal dataset: Steady-State Visual Evoked Potentials (re-hosted from Synapse, EEG converted to BDF)",
+  "license": "CC0-1.0",
+  "dataset_type": "raw",
+  "resource_type_general": "Dataset",
+  "modalities": [
+    "eeg"
+  ],
+  "resource_type_specific": "EEG Dataset",
+  "sizes": [
+    "5.36 GB (65 files)"
+  ],
+  "formats": [
+    ".bdf",
+    ".html",
+    ".json",
+    ".md",
+    ".tsv",
+    ".yml"
+  ],
+  "description": "EEG recordings from 31 healthy volunteers performing a steady-state visual evoked potential (SSVEP) paradigm with four flickering targets (8, 10, 12 and 15 Hz). Each session contains 48 trials with a 1 s cue, 5 s of flicker and 1 s of rest. The recordings come from the Eye-BCI multimodal dataset, which also covers eye-tracking and high-speed video for ocular activity analysis across BCI paradigms. This deposit is a BIDS re-hosting of the Synapse release, with the EEG converted to BDF format.",
+  "methods_description": "EEG was recorded with a Neuroscan Quik-Cap 65-channel cap and SynAmps2 amplifier at 1000 Hz, referenced to the right mastoid (M1). The 66 channels comprise 62 EEG, 2 mastoid, 1 EOG (HEO) and 1 trigger channel. Each session had 48 trials (4 frequencies x 4 blocks x 3 repetitions). Recordings were converted from Neuroscan CSV to BDF.",
+  "keywords": [
+    {
+      "term": "EEG"
+    },
+    {
+      "term": "SSVEP"
+    },
+    {
+      "term": "Evoked Potentials, Visual",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D005074"
+    },
+    {
+      "term": "brain-computer interface"
+    },
+    {
+      "term": "Brain-Computer Interfaces",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D062207"
+    },
+    {
+      "term": "visual stimulation"
+    }
+  ],
+  "source_hash": "412496e633d775be5c277a6532ed7ae4c7680868314093d14faf5e1e7a7e61a5"
+}
