@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "GuttmannFlury2025 — Eye-BCI multimodal dataset: Steady-State Visual Evoked Potentials (re-hosted from Synapse, EEG converted to BDF)",
-  "description": "A BIDS-formatted EEG dataset of steady-state visual evoked potentials (SSVEP) recorded from 31 healthy volunteers across 63 sessions. Participants viewed flickering targets at 8, 10, 12 and 15 Hz, with 48 trials per session. Recordings were made with a 66-channel Neuroscan system at 1000 Hz. The data are a re-hosted version of the Eye-BCI multimodal dataset, with EEG converted to BDF format.",
-  "methods_description": "EEG was recorded with a Neuroscan Quik-Cap (62 EEG channels, 2 mastoid, 1 EOG, 1 trigger channel) and SynAmps2 amplifier at 1000 Hz, referenced to the right mastoid (M1). Each session had 48 trials (4 frequencies x 4 blocks x 3 repetitions), each with a 1 s cue, 5 s of flickering stimulation and 1 s of rest. Original Neuroscan CSV files were converted to BDF.",
+  "description": "A BIDS-formatted EEG dataset of steady-state visual evoked potentials (SSVEP) from 31 healthy participants, with 63 sessions in total. Participants viewed flickering targets at 8, 10, 12 and 15 Hz, with 48 trials per session. It is a re-hosted subset of the Eye-BCI multimodal dataset, with EEG converted from Neuroscan CSV to BDF. Recordings use 62 EEG channels plus mastoid, EOG and trigger channels at 1000 Hz.",
+  "methods_description": "EEG was recorded with a Neuroscan Quik-Cap 65-channel cap and SynAmps2 amplifier at 1000 Hz, referenced to the right mastoid (M1). Each trial had a 1 s cue, 5 s of flickering stimulation at 8, 10, 12 or 15 Hz, and 1 s of rest. Each session had 48 trials (4 frequencies x 4 blocks x 3 repetitions). Trigger codes correspond to the target frequency.",
   "license": "CC0-1.0",
   "dataset_type": "raw",
   "authors": {
@@ -29,10 +29,12 @@
       "term": "brain-computer interface"
     },
     {
-      "term": "eye tracking"
+      "term": "Electroencephalography",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D004569"
     },
     {
-      "term": "visual stimulation"
+      "term": "eye tracking"
     }
   ],
   "related_identifiers": [
@@ -78,5 +80,5 @@
     ".tsv",
     ".yml"
   ],
-  "source_hash": "83f45966efb7070d7153dee0c3e71d033d591370a90fd9ca90a56092c9f771e7"
+  "source_hash": "7e783ec30d9e41c2156cd26b3a2a54f307cd6a5171f4f03b9cde3d7812887f99"
 }
