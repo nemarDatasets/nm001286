@@ -2,7 +2,7 @@
 
 ## What this dataset is
 
-BIDS (raw) EEG dataset: GuttmannFlury2025 — Eye-BCI multimodal dataset: Steady-State Visual Evoked Potentials (re-hosted from Synapse, EEG converted to BDF). This deposit contains 63 participant(s); 3 session label(s); 63 EEG recording(s); task(s): ssvep. Source record: https://zenodo.org/records/21905748.
+BIDS (raw) EEG dataset: GuttmannFlury2025 — Eye-BCI multimodal dataset: Steady-State Visual Evoked Potentials (re-hosted from Synapse, EEG converted to BDF). This deposit contains 31 participant(s); 3 session label(s); 63 EEG recording(s); task(s): ssvep. Source record: https://zenodo.org/records/21905748.
 Re-hosted EEG multimodal data (Steady-State Visual Evoked Potentials) from Guttmann-Flury, Sheng & Zhu (2025), originally deposited on Synapse (DOI: 10.7303/syn64005218) under a CC0 public domain dedication. EEG data converted from Neuroscan CSV to BDF format for ~3x space reduction with negligible loss (max 0.006 μV error). Paper E. Guttmann-Flury, X. Sheng, and X. Zhu, “Dataset combining EEG, eye-tracking, and high-speed video for ocular activity analysis across BCI paradigms,” Scientific Data, 12, 587, 2025.DOI: 10.1038/s41597-025-04861-9 Paradigm: Steady-State Visual Evoked Potentials Classes4 classes: 8, 10, 12, 15 Hz flickering targetsTrials48 trials/session (4 freq x 4 blocks x 3 reps)Timing1 s cue + 5 s flickering + 1 s restDuration~7-8.5 min per recordingEventsTrig codes correspond to target frequency Participants 31 healthy subjects (20 male, 11 female) Age: 20–57 years (mean 28.3) 25 right-handed, 2 left-handed, 4 ambidextrous 1–3 sessions per subject (63 sessions total) Recording setup ParameterValueSystemNeuroscan Quik-Cap 65-ch + SynAmps2Channels62 EEG + 2 mastoid (M1/M2) + 1 EOG (HEO) + 1 STIM (Trig) = 66Sampling rate1000 HzReferenceRight mastoid (M1)Line frequency50
 
 This BIDS dataset contains 63 recordings (63 BDF) from 63 subject labels, 8.1 h of data in total (measured from the file headers).
@@ -15,11 +15,11 @@ Guttmann-Flury, Eva, Sheng, Xinjun, Zhu, Xiangyang. "GuttmannFlury2025 — Eye-B
 ## Source
 Upstream record: GuttmannFlury2025 — Eye-BCI multimodal dataset: Steady-State Visual Evoked Potentials (re-hosted from Synapse, EEG converted to BDF), https://doi.org/10.5281/zenodo.21905748 (publication date 2026-08-12, CC0-1.0), retrieved 2026-12-06.
 Associated publication: https://doi.org/10.1038/s41597-025-04861-9
-Participant count: the upstream record text mentions 31 participants (counts as the authors wrote them, possibly per group, experiment or analysis), while the upstream file and folder names carry 63 distinct subject labels. The labels are used as-is; no mapping of labels to participants was added or inferred.
+Participant count: 31 healthy subjects (1-3 sessions each, 63 sessions total), matching the 31 subject directories (`sub-SSVEP01`..`sub-SSVEP31`) consolidated by participant ID and session.
 
 ## What was converted
 - Every EEG/physiological recording in BDF format found in the upstream record, one BIDS recording per upstream file. Subject (and, where present, session and run) labels come from the upstream file and folder names; the task label is explained below.
-- EDF/BDF files are copied unmodified (no filtering, resampling or channel removal); only the header date, patient and recording fields were anonymised.
+- BDF recordings retain converted signal values without filtering, resampling, or channel removal; header date, patient, and recording fields are anonymised.
 - The file names carry no task name; the task label `ssvep` was taken from the upstream record text (the upstream record title names the paradigm 'Steady-State Visual' ("...GuttmannFlury2025 — Eye-BCI multimodal dataset: Steady-State Visual Evoked Potentials (re-hosted from Synapse, EEG co..."); no file or folder name carries a task name).
 
 ## What was left out
@@ -36,4 +36,4 @@ Packaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars with original rec
 
 ## At a glance
 
-- 63 participant(s); 3 session(s); 63 EEG recording(s); task(s): ssvep; device (sidecar): Biosemi; sampling 1000.0 Hz (raw recordings packaged into BIDS; details in Conversion above).
+- 31 participant(s); 3 session(s); 63 EEG recording(s); task(s): ssvep; device (sidecar): Neuroscan; sampling 1000.0 Hz (raw recordings packaged into BIDS; details in Conversion above).

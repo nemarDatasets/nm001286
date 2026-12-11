@@ -1,3 +1,8 @@
+1.0.4 2026-12-11
+  - Consolidate 63 session-split sub-SSVEP* directories into 31 true participants (sub-SSVEP01..sub-SSVEP31) with ses-s01..ses-s03 (preserving all 63 recordings and annex objects).
+  - Fix sidecar Manufacturer metadata from Biosemi to Neuroscan (SynAmps2 + Quik-Cap 65-ch, 50 Hz mains, M1 reference) and update README accordingly.
+  - Regenerate derivatives/neuralreport/ on consolidated hierarchy, scrub boilerplate from README and CHANGES, ensure pure CC0-1.0 LICENSE, and bump Version to 1.0.4.
+
 1.0.3 2026-12-11
   - Scrub remaining templated signal phrasing from README and bump Version to 1.0.3.
 

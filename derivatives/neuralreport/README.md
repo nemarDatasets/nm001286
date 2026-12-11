@@ -6,7 +6,7 @@ Automated signal quality and feasibility summary for `GuttmannFlury2025 — Eye-
 - **Modality**: EEG
 - **Tier**: light
 - **NeuralReport Mode**: metadata_timeline_qc
-- **Subjects Analyzed**: 63
+- **Subjects Analyzed**: 31
 - **Recordings Loaded**: 63 / 63
 - **Total Recording Duration**: 8.0639 hours
 - **Sampling Frequencies (Hz)**: 1000.0
