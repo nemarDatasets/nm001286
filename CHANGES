@@ -1,3 +1,6 @@
+1.0.7	2026-12-20
+	- Explicitly document 63 sessions, synchronize the File Organization inventory, and polish repository metadata.
+
 1.0.6	2026-12-20
 	- Renamed README to README.md, added File Organization section, wrote official CC0-1.0 LICENSE legal text, and formatted CHANGES headers with tabs.
 
