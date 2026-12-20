@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "GuttmannFlury2025 — Eye-BCI multimodal dataset: Steady-State Visual Evoked Potentials (re-hosted from Synapse, EEG converted to BDF)",
-  "description": "A multimodal EEG dataset of steady-state visual evoked potentials (SSVEP) recorded from 31 healthy volunteers across 63 sessions. Participants viewed flickering targets at 8, 10, 12 and 15 Hz, with 48 trials per session. Recordings were made with a 66-channel Neuroscan system at 1000 Hz. This is a BIDS re-hosting of the Synapse release, with EEG converted to BDF format.",
-  "methods_description": "EEG was recorded with a Neuroscan Quik-Cap (62 EEG channels, 2 mastoid, 1 EOG and 1 trigger channel) and SynAmps2 amplifier at 1000 Hz, referenced to the right mastoid (M1). Each session had 48 trials (4 frequencies x 4 blocks x 3 repetitions), each with a 1 s cue, 5 s flickering and 1 s rest. Original Neuroscan CSV files were converted to BDF.",
+  "description": "A BIDS-formatted re-hosting of the Steady-State Visual Evoked Potential (SSVEP) component of the Eye-BCI multimodal dataset. It contains 65-channel EEG recorded with a Neuroscan system at 1000 Hz from 31 healthy participants across 63 sessions, during a task with 8, 10, 12 and 15 Hz flickering targets. The EEG was converted from Neuroscan CSV to BDF to reduce storage with negligible loss.",
+  "methods_description": "Participants viewed four flickering targets (8, 10, 12, 15 Hz) in 48 trials per session. Each trial had a 1 s cue, 5 s of flicker and 1 s of rest. EEG was recorded with a Neuroscan Quik-Cap (65 channels) and SynAmps2 amplifier at 1000 Hz, referenced to the right mastoid (M1), plus a trigger channel. The original CSV files were converted to BDF.",
   "license": "CC0-1.0",
   "dataset_type": "raw",
   "authors": {
@@ -75,5 +75,5 @@
     ".tsv",
     ".yml"
   ],
-  "source_hash": "e919d226dd4845077935d61c117a630d19e7be20a885589be36c62b957790930"
+  "source_hash": "14755f7c266da9c0584f77a70b44d596679b4dd94f99edba5f046533a5c9fd76"
 }
