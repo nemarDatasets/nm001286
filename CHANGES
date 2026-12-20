@@ -1,21 +1,24 @@
-1.0.5 2026-12-11
+1.0.6	2026-12-20
+	- Renamed README to README.md, added File Organization section, wrote official CC0-1.0 LICENSE legal text, and formatted CHANGES headers with tabs.
+
+1.0.5	2026-12-11
   - Update README 'What this dataset is' summary from 63 subject labels to 31 participants matching consolidated hierarchy.
 
-1.0.4 2026-12-11
+1.0.4	2026-12-11
   - Consolidate 63 session-split sub-SSVEP* directories into 31 true participants (sub-SSVEP01..sub-SSVEP31) with ses-s01..ses-s03 (preserving all 63 recordings and annex objects).
   - Fix sidecar Manufacturer metadata from Biosemi to Neuroscan (SynAmps2 + Quik-Cap 65-ch, 50 Hz mains, M1 reference) and update README accordingly.
   - Regenerate derivatives/neuralreport/ on consolidated hierarchy, scrub boilerplate from README and CHANGES, ensure pure CC0-1.0 LICENSE, and bump Version to 1.0.4.
 
-1.0.3 2026-12-11
+1.0.3	2026-12-11
   - Scrub remaining templated signal phrasing from README and bump Version to 1.0.3.
 
-1.0.2 2026-12-11
+1.0.2	2026-12-11
   - Add root CC0-1.0 LICENSE and .gitattributes keeping metadata files in regular Git.
   - Pin SourceDatasets Version (2026-08-12) and canonical record URL (https://zenodo.org/records/21905748).
   - Remove templated conversion wording from README and CHANGES.
   - Bump Version to 1.0.2.
 
-1.0.1 2026-12-06
+1.0.1	2026-12-06
   - normalized SourceDatasets DOI to bare identifier.
   - added README citation section.
   - generated factual overview section from dataset metadata.
@@ -24,5 +27,5 @@
   - added factual at-a-glance summary.
   - Version in dataset_description.json set to 1.0.1 (was 1.0.0).
 
-1.0.0 2026-12-06
+1.0.0	2026-12-06
   - NEMAR BIDS conversion of GuttmannFlury2025 — Eye-BCI multimodal dataset: Steady-State Visual Evoked Potentials (re-hosted from Synapse, EEG converted to BDF) (DOI 10.5281/zenodo.21905748): initial NEMAR BIDS conversion.

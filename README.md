@@ -36,4 +36,10 @@ Packaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars with original rec
 
 ## At a glance
 
-- 31 participant(s); 3 session(s); 63 EEG recording(s); task(s): ssvep; device (sidecar): Neuroscan; sampling 1000.0 Hz (raw recordings packaged into BIDS; details in Conversion above).
+- 31 participant(s); 3 session(s); 63 EEG recording(s); task(s): ssvep; device (sidecar): Neuroscan; sampling 1000.0 Hz (66 channels per recording: 62 EEG + 2 mastoid + 1 EOG + 1 STIM).
+
+## File Organization
+
+- `dataset_description.json`, `participants.tsv`, `participants.json`, `CHANGES`, `LICENSE`, `README.md`
+- `sub-SSVEP01/`..`sub-SSVEP31/ses-*/eeg/`: 63 BDF recordings (`task-ssvep`, 66 channels, 1000 Hz) with BIDS sidecars
+- `derivatives/neuralreport/`: NeuralReport QC outputs shipped with this release
