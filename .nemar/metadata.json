@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "GuttmannFlury2025 — Eye-BCI multimodal dataset: Steady-State Visual Evoked Potentials (re-hosted from Synapse, EEG converted to BDF)",
-  "description": "A BIDS-formatted re-hosting of the Steady-State Visual Evoked Potential (SSVEP) component of the Eye-BCI multimodal dataset. It contains 65-channel EEG recorded with a Neuroscan system at 1000 Hz from 31 healthy participants across 63 sessions, during a task with 8, 10, 12 and 15 Hz flickering targets. The EEG was converted from Neuroscan CSV to BDF to reduce storage with negligible loss.",
-  "methods_description": "Participants viewed four flickering targets (8, 10, 12, 15 Hz) in 48 trials per session. Each trial had a 1 s cue, 5 s of flicker and 1 s of rest. EEG was recorded with a Neuroscan Quik-Cap (65 channels) and SynAmps2 amplifier at 1000 Hz, referenced to the right mastoid (M1), plus a trigger channel. The original CSV files were converted to BDF.",
+  "description": "A multimodal Eye-BCI dataset of steady-state visual evoked potentials (SSVEP) recorded with a 66-channel Neuroscan system from 31 healthy volunteers across 63 sessions. Participants attended to flickering targets at 8, 10, 12 and 15 Hz, with 48 trials per session. This BIDS version is re-hosted from Synapse, with EEG converted from Neuroscan CSV to BDF format.",
+  "methods_description": "EEG was recorded with a Neuroscan Quik-Cap and SynAmps2 amplifier at 1000 Hz (62 scalp channels, 2 mastoids, HEO, trigger), referenced to the right mastoid. Each session had 48 trials (4 frequencies x 4 blocks x 3 repetitions), each with a 1 s cue, 5 s flicker and 1 s rest.",
   "license": "CC0-1.0",
   "dataset_type": "raw",
   "authors": {
@@ -29,7 +29,7 @@
       "term": "brain-computer interface"
     },
     {
-      "term": "visual stimulation"
+      "term": "eye tracking"
     }
   ],
   "related_identifiers": [
@@ -75,5 +75,5 @@
     ".tsv",
     ".yml"
   ],
-  "source_hash": "14755f7c266da9c0584f77a70b44d596679b4dd94f99edba5f046533a5c9fd76"
+  "source_hash": "416d43fd508b25eee6a2b7656143c1607666026a550d3901fa6e9a074f1c256f"
 }
