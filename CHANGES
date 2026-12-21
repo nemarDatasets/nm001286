@@ -1,3 +1,6 @@
+1.0.7	2026-12-21
+	- Explicitly documented HEO (EOG, typed EEG in channels.tsv), M1/M2 mastoids, and TRIG channel breakdown in README.md.
+
 1.0.7	2026-12-20
 	- Explicitly document 63 sessions, synchronize the File Organization inventory, and polish repository metadata.
 
