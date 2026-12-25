@@ -1,19 +1,32 @@
 {
-    "onset": {
-        "Description": "Onset (in seconds) of the event from the beginning of the first datapoint. Negative onsets account for events before the first stored data point.",
-        "Units": "s"
-    },
-    "duration": {
-        "Description": "Duration of the event in seconds from onset. Must be zero, positive, or 'n/a' if unavailable. A zero value indicates an impulse event. ",
-        "Units": "s"
-    },
-    "sample": {
-        "Description": "The event onset time in number of sampling points.First sample is 0."
-    },
-    "value": {
-        "Description": "The event code (also known as trigger code or event ID) associated with the event."
-    },
-    "trial_type": {
-        "Description": "The type, category, or name of the event."
+  "onset": {
+    "Description": "Onset from the start of the recording, from the upstream *_sync.csv cue log, aligned to the Trig channel of the BDF file",
+    "Units": "s"
+  },
+  "duration": {
+    "Description": "Time until the next cue in the log",
+    "Units": "s"
+  },
+  "trial_type": {
+    "Description": "Trial phase",
+    "Levels": {
+      "cue": "Cue period ('Stimulus' in the log)",
+      "break": "Short break ('Break')",
+      "stim_10Hz": "10 Hz flicker target",
+      "stim_11Hz": "11 Hz flicker target",
+      "stim_12Hz": "12 Hz flicker target",
+      "stim_13Hz": "13 Hz flicker target",
+      "rest": "Random inter-trial interval ('Random')"
     }
+  },
+  "trial": {
+    "Description": "Trial number within the recording (1-40)"
+  },
+  "stimulus_frequency": {
+    "Description": "Target flicker frequency",
+    "Units": "Hz"
+  },
+  "sample": {
+    "Description": "Onset in samples at 1000 Hz, first sample is 0"
+  }
 }

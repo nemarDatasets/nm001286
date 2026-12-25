@@ -3,7 +3,15 @@
 ## What this dataset is
 
 BIDS (raw) EEG dataset: GuttmannFlury2025 — Eye-BCI multimodal dataset: Steady-State Visual Evoked Potentials (re-hosted from Synapse, EEG converted to BDF). This deposit contains 31 participants; 63 sessions; 63 EEG recordings; task(s): ssvep. Source record: https://zenodo.org/records/21905748.
-Re-hosted EEG multimodal data (Steady-State Visual Evoked Potentials) from Guttmann-Flury, Sheng & Zhu (2025), originally deposited on Synapse (DOI: 10.7303/syn64005218) under a CC0 public domain dedication. EEG data converted from Neuroscan CSV to BDF format for ~3x space reduction with negligible loss (max 0.006 μV error). Paper E. Guttmann-Flury, X. Sheng, and X. Zhu, “Dataset combining EEG, eye-tracking, and high-speed video for ocular activity analysis across BCI paradigms,” Scientific Data, 12, 587, 2025.DOI: 10.1038/s41597-025-04861-9 Paradigm: Steady-State Visual Evoked Potentials Classes4 classes: 8, 10, 12, 15 Hz flickering targetsTrials48 trials/session (4 freq x 4 blocks x 3 reps)Timing1 s cue + 5 s flickering + 1 s restDuration~7-8.5 min per recordingEventsTrig codes correspond to target frequency Participants 31 healthy subjects (20 male, 11 female) Age: 20–57 years (mean 28.3 in participants.tsv; reported as 29 ± 7 in the paper ethics statement) 25 right-handed, 2 left-handed, 4 ambidextrous 1–3 sessions per subject (63 sessions total) Recording setup ParameterValueSystemNeuroscan Quik-Cap 65-ch + SynAmps2Channels62 scalp EEG + 2 mastoids (M1, M2) + 1 HEO (EOG, typed EEG in channels.tsv) + 1 TRIG (Trig) = 66Sampling rate1000 HzReferenceLeft mastoid (M1; note M1 is left mastoid and M2 is right mastoid in standard 10-20 convention)Line frequency50
+Re-hosted EEG from the SSVEP paradigm of Guttmann-Flury, Sheng & Zhu (2025), https://doi.org/10.1038/s41597-025-04861-9, originally on Synapse (https://doi.org/10.7303/syn64005218). The Zenodo re-host converted the EEG from Neuroscan CSV to BDF.
+
+Each recording has 40 trials, 10 for each of the 10, 11, 12 and 13 Hz targets. A trial is a cue period (about 2 s), a short break, the flicker period (about 4.5 s) and a random inter-trial interval. `events.tsv` was built from the cue log (`*_sync.csv`) of each upstream recording and aligned to the hardware trigger pulses on the `Trig` channel (one per trial at cue onset, value = trial number).
+
+**Known defect in the signal files:** the annotations embedded in the BDF files come from the Zenodo re-host and are wrong (for example `left_hand`, `right_hand`, `event_3`). Do not use them; use `events.tsv`. The description on the Zenodo record also states 8/10/12/15 Hz and 48 trials, which does not match the cue logs or the paper.
+
+Participants (as stated on the Zenodo record): 31 healthy volunteers (20 male, 11 female), 1 to 3 sessions each. `participants.tsv` lists subject labels only.
+
+Recording: Neuroscan Quik-Cap with SynAmps2, 1000 Hz, 50 Hz line frequency, reference M1 (the paper describes it as the right mastoid). Channels: 62 scalp EEG, M1, M2, HEO and Trig (66).
 
 This BIDS dataset contains 63 recordings (63 BDF) from 31 participants (63 session recordings consolidated by subject ID), 8.1 h of data in total (measured from the file headers).
 
@@ -20,12 +28,14 @@ Participant count: 31 healthy subjects (1-3 sessions each, 63 sessions total), m
 ## What was converted
 - Every EEG/physiological recording in BDF format found in the upstream record, one BIDS recording per upstream file. Subject (and, where present, session and run) labels come from the upstream file and folder names; the task label is explained below.
 - BDF recordings retain converted signal values without filtering, resampling, or channel removal; header date, patient, and recording fields are anonymised.
-- The file names carry no task name; the task label `ssvep` was taken from the upstream record text (the upstream record title names the paradigm 'Steady-State Visual' ("...GuttmannFlury2025 — Eye-BCI multimodal dataset: Steady-State Visual Evoked Potentials (re-hosted from Synapse, EEG co..."); no file or folder name carries a task name).
+- The task label `ssvep` comes from the upstream record title and the paper's paradigm name.
 
 ## What was left out
 Files of the upstream record that are not recordings are not part of this deposit: everything in the 31 upstream archive(s) other than the recording files. See the upstream record above for those files. No per-subject demographics were added: `participants.tsv` lists the subject labels only.
 
 ## Conversion
+
+Events were rebuilt from the upstream cue logs; signal files are unchanged from the earlier version.
 
 Packaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars with original recordings packaged into BIDS. Sidecar sampling frequency: 1000.0 Hz.
 

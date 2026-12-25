@@ -1,3 +1,7 @@
+1.0.9	2026-12-25
+	- Rebuilt all 63 events.tsv/events.json from the upstream cue logs; earlier labels and timing were wrong.
+	- Corrected README frequencies (10-13 Hz), trial count (40) and design; disclosed wrong annotations embedded in the BDF files.
+
 1.0.8	2026-12-25
 	- Added original Synapse DOI (10.7303/syn64005218) to ReferencesAndLinks, clarified M1/M2 mastoid convention in README.md, and reconciled mean age note (28.3 in participants.tsv vs. 29 ± 7 in the paper ethics statement).
 
