@@ -3,14 +3,19 @@
   "Manufacturer": "Neuroscan",
   "PowerLineFrequency": 50,
   "SamplingFrequency": 1000.0,
-  "SoftwareFilters": "n/a",
+  "SoftwareFilters": {
+    "Notch filter": {
+      "Frequency (Hz)": 50,
+      "Description": "Declared in the BDF header (HP:0.0Hz LP:500.0Hz N:50.0Hz) and visible in the signal; applied before this conversion. Upstream does not state the filter design or whether it was applied by the amplifier or in software."
+    }
+  },
   "RecordingDuration": 432.999,
   "RecordingType": "continuous",
   "EEGReference": "M1",
-  "EEGGround": "n/a",
-  "EEGPlacementScheme": "n/a",
-  "EEGChannelCount": 65,
-  "EOGChannelCount": 0,
+  "EEGGround": "forehead",
+  "EEGPlacementScheme": "extended 10/20 system",
+  "EEGChannelCount": 64,
+  "EOGChannelCount": 1,
   "ECGChannelCount": 0,
   "EMGChannelCount": 0,
   "MiscChannelCount": 0,

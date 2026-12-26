@@ -1,3 +1,8 @@
+1.0.10	2026-12-26
+	- Disclosed the 50 Hz notch filter declared in the BDF headers in README.md, every eeg.json (SoftwareFilters) and every channels.tsv (notch column).
+	- Documented the acq-tri label of sub-SSVEP23 ses-s02 next to the five acq-bis files in README.md.
+	- Typed HEO as EOG in channels.tsv, with matching channel counts in eeg.json; added the ground and placement scheme stated in the paper.
+
 1.0.9	2026-12-25
 	- Rebuilt all 63 events.tsv/events.json from the upstream cue logs; earlier labels and timing were wrong.
 	- Corrected README frequencies (10-13 Hz), trial count (40) and design; disclosed wrong annotations embedded in the BDF files.

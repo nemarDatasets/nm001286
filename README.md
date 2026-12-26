@@ -11,7 +11,9 @@ Each recording has 40 trials, 10 for each of the 10, 11, 12 and 13 Hz targets. A
 
 Participants (as stated on the Zenodo record): 31 healthy volunteers (20 male, 11 female), 1 to 3 sessions each. `participants.tsv` lists subject labels only.
 
-Recording: Neuroscan Quik-Cap with SynAmps2, 1000 Hz, 50 Hz line frequency, reference M1 (the paper describes it as the right mastoid). Channels: 62 scalp EEG, M1, M2, HEO and Trig (66).
+Recording: Neuroscan Quik-Cap with SynAmps2, 1000 Hz, 50 Hz line frequency, reference M1 (the paper describes it as the right mastoid). Channels: 62 scalp EEG, M1, M2, HEO (EOG) and Trig (66).
+
+**50 Hz notch filter:** the signals are already notch-filtered at 50 Hz. All 63 BDF headers state `HP:0.0Hz LP:500.0Hz N:50.0Hz`, and in the Fz, Cz and Oz channels of every file 50 Hz power is well below the power at 45 and 55 Hz. The same field is in all 49 upstream BDF headers that were compared (of 63), so the filter predates this conversion. The upstream record and the paper do not mention it, and do not say how it was applied. It is recorded as `SoftwareFilters` in each `*_eeg.json` and in the `notch` column of each `*_channels.tsv`.
 
 This BIDS dataset contains 63 recordings (63 BDF) from 31 participants (63 session recordings consolidated by subject ID), 8.1 h of data in total (measured from the file headers).
 
@@ -27,7 +29,8 @@ Participant count: 31 healthy subjects (1-3 sessions each, 63 sessions total), m
 
 ## What was converted
 - Every EEG/physiological recording in BDF format found in the upstream record, one BIDS recording per upstream file. Subject (and, where present, session and run) labels come from the upstream file and folder names; the task label is explained below.
-- BDF recordings retain converted signal values without filtering, resampling, or channel removal; header date, patient, and recording fields are anonymised.
+- BDF recordings retain converted signal values without further filtering, resampling, or channel removal (the 50 Hz notch described above was already present); header date, patient, and recording fields are anonymised.
+- The `acq-bis` and `acq-tri` labels keep the `bis` and `tri` suffixes of the upstream file names; upstream does not explain them. Each such session has only that one SSVEP recording.
 - The task label `ssvep` comes from the upstream record title and the paper's paradigm name.
 
 ## What was left out
@@ -46,11 +49,11 @@ Packaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars with original rec
 
 ## At a glance
 
-- 31 participants; 63 sessions; 63 EEG recordings; task(s): ssvep; device (sidecar): Neuroscan; sampling 1000.0 Hz (66 channels per recording: 62 scalp EEG + 2 mastoids [M1, M2] + 1 HEO [EOG, typed EEG in channels.tsv] + 1 TRIG [Trig]).
+- 31 participants; 63 sessions; 63 EEG recordings; task(s): ssvep; device (sidecar): Neuroscan; sampling 1000.0 Hz (66 channels per recording: 62 scalp EEG + 2 mastoids [M1, M2] + 1 HEO [EOG] + 1 TRIG [Trig]).
 
 ## File Organization
 
 - `dataset_description.json`, `participants.tsv`, `participants.json`, `CHANGES`, `LICENSE`, `README.md`
 - `sub-SSVEP01/`..`sub-SSVEP31/`: 31 participant directories, each containing one to three session directories (`ses-s01/`..`ses-s03/`), for 63 sessions total
-- Each session directory contains one `*_scans.tsv` at its session root and an `eeg/` directory with one 66-channel, 1000 Hz BDF recording (`*_task-ssvep_eeg.bdf`, with `acq-bis` in the filename where applicable), its `*_channels.tsv`, `*_eeg.json`, `*_events.tsv`, and `*_events.json` sidecars
+- Each session directory contains one `*_scans.tsv` at its session root and an `eeg/` directory with one 66-channel, 1000 Hz BDF recording (`*_task-ssvep_eeg.bdf`, with `acq-bis` in 5 filenames and `acq-tri` in 1, `sub-SSVEP23` `ses-s02`), its `*_channels.tsv`, `*_eeg.json`, `*_events.tsv`, and `*_events.json` sidecars
 - `derivatives/neuralreport/`: `README.md`, `summary.json`, `dataset_description.json`, and `report.html`
