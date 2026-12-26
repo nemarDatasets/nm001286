@@ -1,3 +1,7 @@
+1.0.11	2026-12-26
+	- README.md: explained the 67th BDF signal (annotation track), listed the omitted eye video, gaze and log files, and stated why the data are labelled raw given the 50 Hz notch filter.
+	- Correction to the 1.0.8 entry below: participants.tsv holds subject labels only; the mean age of 28.3 is stated on the Zenodo record.
+
 1.0.10	2026-12-26
 	- Disclosed the 50 Hz notch filter declared in the BDF headers in README.md, every eeg.json (SoftwareFilters) and every channels.tsv (notch column).
 	- Documented the acq-tri label of sub-SSVEP23 ses-s02 next to the five acq-bis files in README.md.

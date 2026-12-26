@@ -13,7 +13,11 @@ Participants (as stated on the Zenodo record): 31 healthy volunteers (20 male, 1
 
 Recording: Neuroscan Quik-Cap with SynAmps2, 1000 Hz, 50 Hz line frequency, reference M1 (the paper describes it as the right mastoid). Channels: 62 scalp EEG, M1, M2, HEO (EOG) and Trig (66).
 
-**50 Hz notch filter:** the signals are already notch-filtered at 50 Hz. All 63 BDF headers state `HP:0.0Hz LP:500.0Hz N:50.0Hz`, and in the Fz, Cz and Oz channels of every file 50 Hz power is well below the power at 45 and 55 Hz. The same field is in all 49 upstream BDF headers that were compared (of 63), so the filter predates this conversion. The upstream record and the paper do not mention it, and do not say how it was applied. It is recorded as `SoftwareFilters` in each `*_eeg.json` and in the `notch` column of each `*_channels.tsv`.
+**66 or 67 channels:** every BDF header declares 67 signals. The 67th, `BDF Annotations`, is the text annotation track of the BDF+ format, not a recorded channel, so it is not listed in `channels.tsv` or counted in the 66. It holds the wrong annotations described above.
+
+**50 Hz notch filter:** the signals are already notch-filtered at 50 Hz. All 63 BDF headers state `HP:0.0Hz LP:500.0Hz N:50.0Hz`, and in the Fz, Cz and Oz channels of every file 50 Hz power is well below the power at 45 and 55 Hz. The same field is in all 49 upstream BDF headers that were compared (of 63), so the filter predates this conversion. The upstream record and the paper do not mention it, and do not say how or at what stage it was applied. It is recorded as `SoftwareFilters` in each `*_eeg.json` and in the `notch` column of each `*_channels.tsv`.
+
+**Why this is labelled raw:** the paper describes the data its authors deposited on Synapse as "raw EEG, eye-tracking, and high-speed video data", and the Zenodo record describes its own step as a CSV to BDF format conversion with a maximum error of 0.006 μV. The recordings are continuous, at the 1000 Hz acquisition rate, with all channels present, and neither source reports re-referencing, artifact removal or epoching. `DatasetType` is therefore `raw`. The 50 Hz notch is the one known filter; users who need unfiltered data around 50 Hz should not use these files.
 
 This BIDS dataset contains 63 recordings (63 BDF) from 31 participants (63 session recordings consolidated by subject ID), 8.1 h of data in total (measured from the file headers).
 
@@ -34,13 +38,20 @@ Participant count: 31 healthy subjects (1-3 sessions each, 63 sessions total), m
 - The task label `ssvep` comes from the upstream record title and the paper's paradigm name.
 
 ## What was left out
-Files of the upstream record that are not recordings are not part of this deposit: everything in the 31 upstream archive(s) other than the recording files. See the upstream record above for those files. No per-subject demographics were added: `participants.tsv` lists the subject labels only.
+
+This deposit holds the EEG recordings only. The upstream record is multimodal, and for each of the 63 recordings it also provides the files below, which are not included here:
+
+- eye-tracking gaze data from the Tobii TX300 (`*_tobii.csv`)
+- high-speed video of the eye (`*_phantom.avi`) and its annotation file (`*_phantom.xml`)
+- E-Prime stimulus log (`*_eprime.txt`)
+- trial annotations (`*_annotations.json`)
+- cue and synchronisation log (`*_sync.csv`); its cue timing was used to build `events.tsv`, but the file itself is not included
+
+One workbook per session (`*.xlsx`, 63 in total) is also left out. All of these files are available from the upstream Zenodo record. No per-subject demographics were added: `participants.tsv` lists the subject labels only.
 
 ## Conversion
 
-Events were rebuilt from the upstream cue logs; signal files are unchanged from the earlier version.
-
-Packaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars with original recordings packaged into BIDS. Sidecar sampling frequency: 1000.0 Hz.
+Packaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars. Events were built from the upstream cue logs. Sidecar sampling frequency: 1000.0 Hz.
 
 ## Licence and ethics
 
@@ -49,7 +60,7 @@ Packaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars with original rec
 
 ## At a glance
 
-- 31 participants; 63 sessions; 63 EEG recordings; task(s): ssvep; device (sidecar): Neuroscan; sampling 1000.0 Hz (66 channels per recording: 62 scalp EEG + 2 mastoids [M1, M2] + 1 HEO [EOG] + 1 TRIG [Trig]).
+- 31 participants; 63 sessions; 63 EEG recordings; task(s): ssvep; device (sidecar): Neuroscan; sampling 1000.0 Hz (66 channels per recording: 62 scalp EEG + 2 mastoids [M1, M2] + 1 HEO [EOG] + 1 TRIG [Trig]; the BDF+ annotation track is not counted).
 
 ## File Organization
 
