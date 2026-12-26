@@ -2,10 +2,10 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "GuttmannFlury2025 — Eye-BCI multimodal dataset: Steady-State Visual Evoked Potentials (re-hosted from Synapse, EEG converted to BDF)",
-  "description": "A BIDS-formatted EEG dataset of steady-state visual evoked potentials (SSVEP) from 31 healthy volunteers across 63 sessions, drawn from the multimodal Eye-BCI collection. Participants viewed flickering targets at 10, 11, 12 and 13 Hz, with 40 trials per recording. EEG was recorded with a 66-channel Neuroscan system at 1000 Hz and converted to BDF. Event timings were reconstructed from cue logs and aligned to hardware triggers.",
-  "methods_description": "EEG was acquired with a Neuroscan Quik-Cap and SynAmps2 amplifier at 1000 Hz (62 scalp channels, two mastoids, HEO and a trigger channel). The reference was M1 and a 50 Hz notch was already applied. Each recording has 40 trials of a cue period (about 2 s), a short break, a flicker period (about 4.5 s) and a random inter-trial interval. The Zenodo re-host converted the original Neuroscan CSV files to BDF.",
+  "description": "EEG recordings from a steady-state visual evoked potential (SSVEP) paradigm in 31 healthy volunteers, with 1 to 3 sessions each (63 recordings in total). Participants viewed flickering targets at 10, 11, 12 and 13 Hz, with 40 trials per recording. The data are a BIDS re-host of the SSVEP part of the multimodal Eye-BCI dataset (originally on Synapse, re-hosted on Zenodo with the EEG converted from Neuroscan CSV to BDF). The signals were already 50 Hz notch-filtered in the source release, and the events were rebuilt from the cue logs.",
+  "methods_description": "EEG was recorded with a Neuroscan Quik-Cap and SynAmps2 amplifier at 1000 Hz. The 66 channels are 62 scalp EEG, two mastoids (M1, M2), one horizontal EOG (HEO) and a trigger channel. M1 served as the reference. Each trial has a cue period of about 2 s, a short break, a flicker period of about 4.5 s and a random inter-trial interval. Events were built from the upstream cue logs and aligned to hardware trigger pulses.",
   "license": "CC0-1.0",
-  "dataset_type": "raw",
+  "dataset_type": "derivative",
   "authors": {
     "Guttmann-Flury, Eva": {
       "orcid": "0000-0002-8241-1713"
@@ -29,10 +29,12 @@
       "term": "brain-computer interface"
     },
     {
-      "term": "eye tracking"
+      "term": "Electroencephalography",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D004569"
     },
     {
-      "term": "BDF"
+      "term": "eye-tracking"
     }
   ],
   "related_identifiers": [
@@ -78,5 +80,5 @@
     ".tsv",
     ".yml"
   ],
-  "source_hash": "061902c025fb19ebf7cad44b9984fceb48d3666645d036decc0b3d83d70e8c3f"
+  "source_hash": "e1de1b3675130b7569578436c943e9303250cc3db2fbcad4e80ce7e1a3762065"
 }
