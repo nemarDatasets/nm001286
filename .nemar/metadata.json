@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "GuttmannFlury2025 — Eye-BCI multimodal dataset: Steady-State Visual Evoked Potentials (re-hosted from Synapse, EEG converted to BDF)",
-  "description": "A BIDS-formatted re-host of the steady-state visual evoked potential (SSVEP) portion of the Eye-BCI multimodal dataset. It contains 63 sessions of 66-channel, 1000 Hz EEG from 31 healthy volunteers who viewed flickering targets at 10, 11, 12 and 13 Hz. Events were rebuilt from the cue logs and aligned to hardware triggers. The EEG was converted from Neuroscan CSV to BDF.",
-  "methods_description": "EEG was recorded with a Neuroscan Quik-Cap and SynAmps2 amplifier at 1000 Hz with 62 scalp channels, mastoids M1 and M2, HEO and a trigger channel. Each recording has 40 trials, 10 per target frequency (10, 11, 12, 13 Hz). A trial consists of a cue period of about 2 s, a short break, a flicker period of about 4.5 s and a random inter-trial interval.",
+  "description": "An EEG dataset of steady-state visual evoked potentials (SSVEP) recorded from 31 healthy volunteers across 63 sessions as part of the Eye-BCI multimodal collection. Each recording contains 40 trials of flicker stimulation at 10, 11, 12 and 13 Hz, acquired with a 66-channel Neuroscan system at 1000 Hz. This is a BIDS re-host of the Synapse release, with the EEG converted to BDF and events rebuilt from the cue logs.",
+  "methods_description": "EEG was recorded with a Neuroscan Quik-Cap and SynAmps2 amplifier at 1000 Hz (62 scalp channels, M1, M2, HEO and a trigger channel), referenced to M1, with a 50 Hz notch filter already applied. Each trial consisted of a cue period (about 2 s), a short break, a flicker period (about 4.5 s) and a random inter-trial interval. Events were aligned to hardware trigger pulses.",
   "license": "CC0-1.0",
   "dataset_type": "raw",
   "authors": {
@@ -21,9 +21,6 @@
       "term": "SSVEP"
     },
     {
-      "term": "steady-state visual evoked potentials"
-    },
-    {
       "term": "brain-computer interface"
     },
     {
@@ -32,9 +29,7 @@
       "value_uri": "http://id.nlm.nih.gov/mesh/D005074"
     },
     {
-      "term": "Brain-Computer Interfaces",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D062207"
+      "term": "visual stimulation"
     }
   ],
   "related_identifiers": [
@@ -80,5 +75,5 @@
     ".tsv",
     ".yml"
   ],
-  "source_hash": "872c0db1dc1af4c562ad4e4c90e7609d34e61bfa4e226fafd203309fcbeef334"
+  "source_hash": "4cf39b51eec0f3643ba64fed5893b101bf442bd1d2acbe9b0cc4582af7a5ba4f"
 }
