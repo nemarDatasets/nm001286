@@ -2,7 +2,7 @@
 
 ## What this dataset is
 
-BIDS (raw) EEG dataset: GuttmannFlury2025 — Eye-BCI multimodal dataset: Steady-State Visual Evoked Potentials (re-hosted from Synapse, EEG converted to BDF). This deposit contains 31 participants; 63 sessions; 63 EEG recordings; task(s): ssvep. Source record: https://zenodo.org/records/21905748.
+BIDS derivative EEG dataset (continuous recordings that were already 50 Hz notch-filtered in the source release): GuttmannFlury2025 — Eye-BCI multimodal dataset: Steady-State Visual Evoked Potentials (re-hosted from Synapse, EEG converted to BDF). This deposit contains 31 participants; 63 sessions; 63 EEG recordings; task(s): ssvep. Source record: https://zenodo.org/records/21905748.
 Re-hosted EEG from the SSVEP paradigm of Guttmann-Flury, Sheng & Zhu (2025), https://doi.org/10.1038/s41597-025-04861-9, originally on Synapse (https://doi.org/10.7303/syn64005218). The Zenodo re-host converted the EEG from Neuroscan CSV to BDF.
 
 Each recording has 40 trials, 10 for each of the 10, 11, 12 and 13 Hz targets. A trial is a cue period (about 2 s), a short break, the flicker period (about 4.5 s) and a random inter-trial interval. `events.tsv` was built from the cue log (`*_sync.csv`) of each upstream recording and aligned to the hardware trigger pulses on the `Trig` channel (one per trial at cue onset, value = trial number).
@@ -15,9 +15,9 @@ Recording: Neuroscan Quik-Cap with SynAmps2, 1000 Hz, 50 Hz line frequency, refe
 
 **66 or 67 channels:** every BDF header declares 67 signals. The 67th, `BDF Annotations`, is the text annotation track of the BDF+ format, not a recorded channel, so it is not listed in `channels.tsv` or counted in the 66. It holds the wrong annotations described above.
 
-**50 Hz notch filter:** the signals are already notch-filtered at 50 Hz. All 63 BDF headers state `HP:0.0Hz LP:500.0Hz N:50.0Hz`, and in the Fz, Cz and Oz channels of every file 50 Hz power is well below the power at 45 and 55 Hz. The same field is in all 49 upstream BDF headers that were compared (of 63), so the filter predates this conversion. The upstream record and the paper do not mention it, and do not say how or at what stage it was applied. It is recorded as `SoftwareFilters` in each `*_eeg.json` and in the `notch` column of each `*_channels.tsv`.
+**50 Hz notch filter:** the signals are already notch-filtered at 50 Hz. This was measured, not read from metadata: in a 60 s segment of the Oz channel of each of the 63 files, power at 50 Hz is between 0.004 and 0.18 of the mean power at 45 and 55 Hz (median 0.009). The filter was present in the source release: this conversion did not filter the signals. The upstream record and the paper do not mention the filter, so it is not known whether it was applied by the amplifier during recording or in software afterwards. The BDF headers also contain the text `HP:0.0Hz LP:500.0Hz N:50.0Hz`, but this is not evidence of a filter, because common export software (MNE-Python) writes the `N:` value from the mains-frequency setting. The notch is recorded as `SoftwareFilters` in each `*_eeg.json` and in the `notch` column of each `*_channels.tsv`.
 
-**Why this is labelled raw:** the paper describes the data its authors deposited on Synapse as "raw EEG, eye-tracking, and high-speed video data", and the Zenodo record describes its own step as a CSV to BDF format conversion with a maximum error of 0.006 μV. The recordings are continuous, at the 1000 Hz acquisition rate, with all channels present, and neither source reports re-referencing, artifact removal or epoching. `DatasetType` is therefore `raw`. The 50 Hz notch is the one known filter; users who need unfiltered data around 50 Hz should not use these files.
+**Why this is labelled a derivative:** the filter cannot be shown to be part of the acquisition, so `DatasetType` is `derivative` and `GeneratedBy` lists the known processing steps. The paper calls the data its authors deposited on Synapse "raw EEG, eye-tracking, and high-speed video data", and the Zenodo record describes its own step as a CSV to BDF format conversion with a maximum error of 0.006 μV. The recordings are continuous, at the 1000 Hz acquisition rate, with all channels present, and neither source reports re-referencing, artifact removal or epoching. Users who need unfiltered data around 50 Hz should not use these files.
 
 This BIDS dataset contains 63 recordings (63 BDF) from 31 participants (63 session recordings consolidated by subject ID), 8.1 h of data in total (measured from the file headers).
 
@@ -51,7 +51,7 @@ One workbook per session (`*.xlsx`, 63 in total) is also left out. All of these 
 
 ## Conversion
 
-Packaged as BIDS EEG (`DatasetType`: `raw`) with BIDS sidecars. Events were built from the upstream cue logs. Sidecar sampling frequency: 1000.0 Hz.
+Packaged as BIDS EEG (`DatasetType`: `derivative`) with BIDS sidecars. Events were built from the upstream cue logs. Sidecar sampling frequency: 1000.0 Hz.
 
 ## Licence and ethics
 

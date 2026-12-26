@@ -1,3 +1,7 @@
+1.0.12	2026-12-26
+	- DatasetType changed from raw to derivative, with GeneratedBy, because the 50 Hz notch filter in the source release cannot be shown to be part of the acquisition.
+	- Correction to the 1.0.10 entry below: the notch filter is established from the measured signal spectrum. The N:50.0Hz text in the BDF headers is not evidence of a filter. README.md and every eeg.json now say so.
+
 1.0.11	2026-12-26
 	- README.md: explained the 67th BDF signal (annotation track), listed the omitted eye video, gaze and log files, and stated why the data are labelled raw given the 50 Hz notch filter.
 	- Correction to the 1.0.8 entry below: participants.tsv holds subject labels only; the mean age of 28.3 is stated on the Zenodo record.

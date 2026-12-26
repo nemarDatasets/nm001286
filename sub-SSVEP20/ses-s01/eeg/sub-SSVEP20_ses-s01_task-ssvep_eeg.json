@@ -6,7 +6,7 @@
   "SoftwareFilters": {
     "Notch filter": {
       "Frequency (Hz)": 50,
-      "Description": "Declared in the BDF header (HP:0.0Hz LP:500.0Hz N:50.0Hz) and visible in the signal; applied before this conversion. Upstream does not state the filter design or whether it was applied by the amplifier or in software."
+      "Description": "Measured in the signal as a narrow loss of power at 50 Hz; already present in the source release. Upstream does not state the filter design or whether it was applied by the amplifier or in software."
     }
   },
   "RecordingDuration": 489.999,

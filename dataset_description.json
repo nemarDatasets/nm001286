@@ -1,7 +1,17 @@
 {
   "Name": "GuttmannFlury2025 — Eye-BCI multimodal dataset: Steady-State Visual Evoked Potentials (re-hosted from Synapse, EEG converted to BDF)",
   "BIDSVersion": "1.10.0",
-  "DatasetType": "raw",
+  "DatasetType": "derivative",
+  "GeneratedBy": [
+    {
+      "Name": "Zenodo re-host conversion",
+      "Description": "EEG converted from Neuroscan CSV to BDF by the authors of the Zenodo record. The signals are notch-filtered at 50 Hz; upstream does not state who applied the filter or at what stage."
+    },
+    {
+      "Name": "NEMAR BIDS conversion",
+      "Description": "BDF files renamed to BIDS, header date and identity fields anonymised, sidecars added, and events built from the upstream cue logs. No filtering, resampling or channel removal."
+    }
+  ],
   "License": "CC0-1.0",
   "Authors": [
     "Guttmann-Flury, Eva",
@@ -23,6 +33,6 @@
   "EthicsApprovals": [
     "This study was approved by the Institutional Review Board of Shanghai Jiao Tong University, Protocol No. (IRB HRP E2021216I), date of approval (March 4th, 2021) and enrolled 31 healthy volunteers (11 women, 20 men; mean age 29 ± 7), who provided written consent for anonymized data use."
   ],
-  "Version": "1.0.11",
+  "Version": "1.0.12",
   "HowToAcknowledge": "Please cite the original data release and associated publication listed in SourceDatasets and ReferencesAndLinks."
 }
