@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "GuttmannFlury2025 — Eye-BCI multimodal dataset: Steady-State Visual Evoked Potentials (re-hosted from Synapse, EEG converted to BDF)",
-  "description": "EEG recordings from a steady-state visual evoked potential (SSVEP) paradigm in 31 healthy volunteers, with 1 to 3 sessions each (63 recordings in total). Participants viewed flickering targets at 10, 11, 12 and 13 Hz, with 40 trials per recording. The data are a BIDS re-host of the SSVEP part of the multimodal Eye-BCI dataset (originally on Synapse, re-hosted on Zenodo with the EEG converted from Neuroscan CSV to BDF). The signals were already 50 Hz notch-filtered in the source release, and the events were rebuilt from the cue logs.",
-  "methods_description": "EEG was recorded with a Neuroscan Quik-Cap and SynAmps2 amplifier at 1000 Hz. The 66 channels are 62 scalp EEG, two mastoids (M1, M2), one horizontal EOG (HEO) and a trigger channel. M1 served as the reference. Each trial has a cue period of about 2 s, a short break, a flicker period of about 4.5 s and a random inter-trial interval. Events were built from the upstream cue logs and aligned to hardware trigger pulses.",
+  "description": "EEG recordings from a steady-state visual evoked potential (SSVEP) paradigm in 31 healthy volunteers, drawn from the multimodal Eye-BCI dataset. Participants (1-3 sessions each, 63 recordings in total) viewed flickering targets at 10, 11, 12 and 13 Hz, with 40 trials per recording. This is a BIDS derivative re-hosted from Synapse via Zenodo, converted to BDF, with 50 Hz notch-filtered continuous signals and events rebuilt from the cue logs.",
+  "methods_description": "EEG was recorded with a Neuroscan Quik-Cap and SynAmps2 amplifier at 1000 Hz (62 scalp channels, M1, M2, HEO and a trigger channel), referenced to M1. Each trial had a cue period of about 2 s, a short break, a flicker period of about 4.5 s and a random inter-trial interval. Events were aligned to hardware trigger pulses.",
   "license": "CC0-1.0",
   "dataset_type": "derivative",
   "authors": {
@@ -18,23 +18,21 @@
       "term": "EEG"
     },
     {
-      "term": "SSVEP"
-    },
-    {
-      "term": "Evoked Potentials, Visual",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D005074"
+      "term": "Steady-State Visual Evoked Potentials"
     },
     {
       "term": "brain-computer interface"
     },
     {
-      "term": "Electroencephalography",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D004569"
+      "term": "SSVEP"
     },
     {
-      "term": "eye-tracking"
+      "term": "eye tracking"
+    },
+    {
+      "term": "Evoked Potentials, Visual",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D005074"
     }
   ],
   "related_identifiers": [
@@ -80,5 +78,5 @@
     ".tsv",
     ".yml"
   ],
-  "source_hash": "e1de1b3675130b7569578436c943e9303250cc3db2fbcad4e80ce7e1a3762065"
+  "source_hash": "9c338b489d929b9b9d804a6c33dfa21bc94953849d6cf7007e717d381deb1c6e"
 }
