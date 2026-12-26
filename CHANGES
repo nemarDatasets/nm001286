@@ -1,4 +1,5 @@
 1.0.12	2026-12-26
+	- README.md: added the overlap with nm000310 and named the NEMAR datasets that hold other tasks from the same participants.
 	- DatasetType changed from raw to derivative, with GeneratedBy, because the 50 Hz notch filter in the source release cannot be shown to be part of the acquisition.
 	- Correction to the 1.0.10 entry below: the notch filter is established from the measured signal spectrum. The N:50.0Hz text in the BDF headers is not evidence of a filter. README.md and every eeg.json now say so.
 

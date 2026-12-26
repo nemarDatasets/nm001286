@@ -31,6 +31,10 @@ Upstream record: GuttmannFlury2025 — Eye-BCI multimodal dataset: Steady-State 
 Associated publication: https://doi.org/10.1038/s41597-025-04861-9
 Participant count: 31 healthy subjects (1-3 sessions each, 63 sessions total), matching the 31 subject directories (`sub-SSVEP01`..`sub-SSVEP31`) consolidated by participant ID and session.
 
+## Overlap with related NEMAR datasets
+
+The recordings of participants 1 to 11 (26 of the 63) are also in NEMAR dataset nm000310 as BIDS recordings: `sub-SSVEP01` to `sub-SSVEP11` are `sub-1` to `sub-11` there, and `ses-s01` to `ses-s03` are `ses-0` to `ses-2`. The `sourcedata/` folder of nm000310 also holds the original BDF files for all 63 sessions (the file for participant 20 is incomplete there), with eye-tracking, video and log files. Use this dataset for all 31 participants in BIDS form, use nm000310 for the other modalities, and do not pool the two as independent data. NEMAR datasets nm000136, nm000227, nm000235, nm000265 and nm001449 hold other tasks from the same 31 participants.
+
 ## What was converted
 - Every EEG/physiological recording in BDF format found in the upstream record, one BIDS recording per upstream file. Subject (and, where present, session and run) labels come from the upstream file and folder names; the task label is explained below.
 - BDF recordings retain converted signal values without further filtering, resampling, or channel removal (the 50 Hz notch described above was already present); header date, patient, and recording fields are anonymised.
