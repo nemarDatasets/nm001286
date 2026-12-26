@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "GuttmannFlury2025 — Eye-BCI multimodal dataset: Steady-State Visual Evoked Potentials (re-hosted from Synapse, EEG converted to BDF)",
-  "description": "EEG recordings from a steady-state visual evoked potential (SSVEP) paradigm in 31 healthy volunteers, drawn from the multimodal Eye-BCI dataset. Participants (1-3 sessions each, 63 recordings in total) viewed flickering targets at 10, 11, 12 and 13 Hz, with 40 trials per recording. This is a BIDS derivative re-hosted from Synapse via Zenodo, converted to BDF, with 50 Hz notch-filtered continuous signals and events rebuilt from the cue logs.",
-  "methods_description": "EEG was recorded with a Neuroscan Quik-Cap and SynAmps2 amplifier at 1000 Hz (62 scalp channels, M1, M2, HEO and a trigger channel), referenced to M1. Each trial had a cue period of about 2 s, a short break, a flicker period of about 4.5 s and a random inter-trial interval. Events were aligned to hardware trigger pulses.",
+  "description": "This dataset provides 63 continuous EEG recordings from 31 healthy volunteers performing a steady-state visual evoked potential (SSVEP) paradigm with 10, 11, 12 and 13 Hz flicker targets. It is a BIDS re-hosting of the SSVEP component of the multimodal Eye-BCI dataset, with the EEG converted from Neuroscan CSV to BDF. The signals were already 50 Hz notch-filtered in the source release. Events were rebuilt from the upstream cue logs and aligned to hardware triggers.",
+  "methods_description": "EEG was recorded with a Neuroscan Quik-Cap and SynAmps2 amplifier at 1000 Hz, with 62 scalp channels, two mastoids, one horizontal EOG channel and a trigger channel. Each recording has 40 trials. A trial consists of a cue period of about 2 s, a short break, a flicker period of about 4.5 s and a random inter-trial interval. Events were built from cue logs and aligned to trigger pulses on the Trig channel.",
   "license": "CC0-1.0",
   "dataset_type": "derivative",
   "authors": {
@@ -18,21 +18,18 @@
       "term": "EEG"
     },
     {
-      "term": "Steady-State Visual Evoked Potentials"
-    },
-    {
-      "term": "brain-computer interface"
-    },
-    {
       "term": "SSVEP"
-    },
-    {
-      "term": "eye tracking"
     },
     {
       "term": "Evoked Potentials, Visual",
       "subject_scheme": "MeSH",
       "value_uri": "http://id.nlm.nih.gov/mesh/D005074"
+    },
+    {
+      "term": "brain-computer interface"
+    },
+    {
+      "term": "eye tracking"
     }
   ],
   "related_identifiers": [
@@ -68,7 +65,7 @@
     "eeg"
   ],
   "sizes": [
-    "5.36 GB (65 files)"
+    "5.36 GB (64 files)"
   ],
   "formats": [
     ".bdf",
@@ -78,5 +75,5 @@
     ".tsv",
     ".yml"
   ],
-  "source_hash": "9c338b489d929b9b9d804a6c33dfa21bc94953849d6cf7007e717d381deb1c6e"
+  "source_hash": "197ccd240d40a4878df34dc4464afdbdc1f2f8d0c2e51904f341d48471201dba"
 }
